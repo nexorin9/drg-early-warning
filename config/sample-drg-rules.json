@@ -1,0 +1,72 @@
+[
+  {
+    "drgCode": "FR1",
+    "drgName": "消化系统疾病",
+    "adrgList": ["D1", "D2", "D3"],
+    "weight": 0.8,
+    "feeRange": { "min": 3000, "max": 6000 },
+    "averageFee": 4500,
+    "stayDays": { "min": 3, "max": 14 },
+    "diagnosisCodes": ["K25", "K26", "K27", "K29"],
+    "procedureCodes": ["31.1", "31.2", "45.41"],
+    "description": "消化系统常见疾病（含胃、十二指肠溃疡）",
+    "mdc": "MDC1",
+    "mdcName": "消化系统疾病"
+  },
+  {
+    "drgCode": "FR2",
+    "drgName": "肝胆系统疾病",
+    "adrgList": ["H1", "H2", "H3"],
+    "weight": 1.2,
+    "feeRange": { "min": 4000, "max": 7000 },
+    "averageFee": 5200,
+    "stayDays": { "min": 5, "max": 21 },
+    "diagnosisCodes": ["K76.0", "K80.0", "K80.1", "K81.0"],
+    "procedureCodes": ["51.22", "51.23", "51.24"],
+    "description": "肝胆系统疾病（含胆石症、胆囊炎）",
+    "mdc": "MDC1",
+    "mdcName": "消化系统疾病"
+  },
+  {
+    "drgCode": "FR3",
+    "drgName": "呼吸系统疾病",
+    "adrgList": ["R1", "R2", "R3"],
+    "weight": 0.9,
+    "feeRange": { "min": 2500, "max": 5000 },
+    "averageFee": 3800,
+    "stayDays": { "min": 2, "max": 12 },
+    "diagnosisCodes": ["J18.9", "J20.9", "J44.1"],
+    "procedureCodes": ["96.04", "93.99"],
+    "description": "呼吸系统常见疾病（含肺炎、支气管炎）",
+    "mdc": "MDC4",
+    "mdcName": "呼吸系统疾病"
+  },
+  {
+    "drgCode": "FR4",
+    "drgName": "心血管系统疾病",
+    "adrgList": ["C1", "C2", "C3"],
+    "weight": 1.5,
+    "feeRange": { "min": 5000, "max": 8000 },
+    "averageFee": 6000,
+    "stayDays": { "min": 5, "max": 18 },
+    "diagnosisCodes": ["I25.1", "I50.0", "I21.0", "I21.1"],
+    "procedureCodes": ["36.10", "36.11", "36.12"],
+    "description": "心血管系统疾病（含冠心病、心力衰竭）",
+    "mdc": "MDC5",
+    "mdcName": "心血管系统疾病"
+  },
+  {
+    "drgCode": "FR5",
+    "drgName": "神经系统疾病",
+    "adrgList": ["N1", "N2", "N3"],
+    "weight": 1.1,
+    "feeRange": { "min": 4000, "max": 6500 },
+    "averageFee": 4800,
+    "stayDays": { "min": 4, "max": 16 },
+    "diagnosisCodes": ["I63.0", "I63.1", "I64.0", "G40.0"],
+    "procedureCodes": ["38.01", "38.02", "01.24"],
+    "description": "神经系统疾病（含脑梗死、癫痫）",
+    "mdc": "MDC1",
+    "mdcName": "神经系统疾病"
+  }
+]

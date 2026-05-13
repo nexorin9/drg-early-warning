@@ -1,0 +1,53 @@
+[
+  {
+    "dipCode": "DIP001",
+    "dipName": "急性支气管炎",
+    "diagnosisCombinations": [
+      { "diagnosisCode": "J20.9", "procedures": [], "baseScore": 100 }
+    ],
+    "averageFee": 3000,
+    "feeRange": { "min": 2000, "max": 4500 }
+  },
+  {
+    "dipCode": "DIP002",
+    "dipName": "社区获得性肺炎",
+    "diagnosisCombinations": [
+      { "diagnosisCode": "J18.9", "procedures": [], "baseScore": 150 },
+      { "diagnosisCode": "J18.9", "procedures": ["96.04"], "baseScore": 280 }
+    ],
+    "averageFee": 5000,
+    "feeRange": { "min": 3500, "max": 8000 }
+  },
+  {
+    "dipCode": "DIP003",
+    "dipName": "胃溃疡",
+    "diagnosisCombinations": [
+      { "diagnosisCode": "K25.9", "procedures": [], "baseScore": 120 },
+      { "diagnosisCode": "K25.9", "procedures": ["31.1"], "baseScore": 350 }
+    ],
+    "averageFee": 6000,
+    "feeRange": { "min": 4000, "max": 10000 }
+  },
+  {
+    "dipCode": "DIP004",
+    "dipName": "胆囊结石伴胆囊炎",
+    "diagnosisCombinations": [
+      { "diagnosisCode": "K80.0", "procedures": [], "baseScore": 180 },
+      { "diagnosisCode": "K80.0", "procedures": ["51.22"], "baseScore": 420 },
+      { "diagnosisCode": "K80.0", "procedures": ["51.23"], "baseScore": 480 }
+    ],
+    "averageFee": 8500,
+    "feeRange": { "min": 6000, "max": 15000 }
+  },
+  {
+    "dipCode": "DIP005",
+    "dipName": "冠心病",
+    "diagnosisCombinations": [
+      { "diagnosisCode": "I25.1", "procedures": [], "baseScore": 200 },
+      { "diagnosisCode": "I25.1", "procedures": ["36.10"], "baseScore": 600 },
+      { "diagnosisCode": "I21.0", "procedures": ["36.10"], "baseScore": 800 }
+    ],
+    "averageFee": 12000,
+    "feeRange": { "min": 8000, "max": 25000 }
+  }
+]

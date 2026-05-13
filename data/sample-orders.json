@@ -1,0 +1,107 @@
+[
+  {
+    "patientId": "P001",
+    "orderName": "心肌梗死三项检查",
+    "orderType": "检查",
+    "fee": 380.00,
+    "orderDate": "2026-05-01 09:00"
+  },
+  {
+    "patientId": "P001",
+    "orderName": "阿司匹林肠溶片",
+    "orderType": "药品",
+    "fee": 15.80,
+    "orderDate": "2026-05-01 09:30"
+  },
+  {
+    "patientId": "P001",
+    "orderName": "硝酸甘油注射液",
+    "orderType": "药品",
+    "fee": 28.50,
+    "orderDate": "2026-05-01 09:35"
+  },
+  {
+    "patientId": "P001",
+    "orderName": "心电监护",
+    "orderType": "操作",
+    "fee": 120.00,
+    "orderDate": "2026-05-01 10:00"
+  },
+  {
+    "patientId": "P001",
+    "orderName": "冠脉造影",
+    "orderType": "手术",
+    "fee": 2850.00,
+    "orderDate": "2026-05-01 14:00"
+  },
+  {
+    "patientId": "P002",
+    "orderName": "头颅CT平扫",
+    "orderType": "检查",
+    "fee": 420.00,
+    "orderDate": "2026-05-02 08:30"
+  },
+  {
+    "patientId": "P002",
+    "orderName": "甘露醇注射液",
+    "orderType": "药品",
+    "fee": 35.60,
+    "orderDate": "2026-05-02 09:00"
+  },
+  {
+    "patientId": "P002",
+    "orderName": "神经节苷脂",
+    "orderType": "药品",
+    "fee": 186.50,
+    "orderDate": "2026-05-02 09:15"
+  },
+  {
+    "patientId": "P003",
+    "orderName": "胸部X线片",
+    "orderType": "检查",
+    "fee": 85.00,
+    "orderDate": "2026-05-03 08:00"
+  },
+  {
+    "patientId": "P003",
+    "orderName": "血常规检查",
+    "orderType": "检查",
+    "fee": 28.00,
+    "orderDate": "2026-05-03 08:15"
+  },
+  {
+    "patientId": "P003",
+    "orderName": "注射用头孢曲松",
+    "orderType": "药品",
+    "fee": 48.30,
+    "orderDate": "2026-05-03 09:00"
+  },
+  {
+    "patientId": "P004",
+    "orderName": "胃镜检查",
+    "orderType": "检查",
+    "fee": 380.00,
+    "orderDate": "2026-05-04 10:00"
+  },
+  {
+    "patientId": "P004",
+    "orderName": "兰索拉唑肠溶片",
+    "orderType": "药品",
+    "fee": 42.80,
+    "orderDate": "2026-05-04 10:30"
+  },
+  {
+    "patientId": "P005",
+    "orderName": "心电图检查",
+    "orderType": "检查",
+    "fee": 35.00,
+    "orderDate": "2026-05-05 08:00"
+  },
+  {
+    "patientId": "P005",
+    "orderName": "心肌酶谱检查",
+    "orderType": "检查",
+    "fee": 156.00,
+    "orderDate": "2026-05-05 08:20"
+  }
+]

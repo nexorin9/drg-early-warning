@@ -1,0 +1,33 @@
+# Environment
+.env
+
+# Dependencies
+node_modules/
+
+# Data
+data/*.db
+data/*.log
+data/test-*
+data/stress-test-report.json
+logs/
+*.log
+
+# Cache
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+*.pyo
+
+# Build
+dist/
+build/
+coverage/
+.next/
+.nuxt/
+target/
+
+# Misc
+score.json
+.DS_Store

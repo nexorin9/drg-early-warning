@@ -1,0 +1,82 @@
+{
+  "app": {
+    "title": "Medical Insurance Pre settlement Risk Early Warning System",
+    "subtitle": "Real time Monitoring · Intelligent Alert · DRG/DIP Dual Mode"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "patients": "Patients",
+    "settings": "Settings"
+  },
+  "risk": {
+    "safe": "Safe",
+    "attention": "Attention",
+    "warning": "Warning",
+    "critical": "Critical",
+    "safeDesc": "Fee below 60% of standard",
+    "attentionDesc": "Fee at 60-80% of standard",
+    "warningDesc": "Fee at 80-100% of standard",
+    "criticalDesc": "Fee exceeds DRG standard"
+  },
+  "patient": {
+    "title": "Patient Fee Overview",
+    "id": "Patient ID",
+    "name": "Name",
+    "department": "Department",
+    "admissionDate": "Admission Date",
+    "currentFee": "Current Fee",
+    "standardFee": "Standard Fee",
+    "riskLevel": "Risk Level",
+    "noData": "No Data"
+  },
+  "order": {
+    "title": "Order Entry",
+    "patientId": "Patient ID",
+    "orderName": "Order Name",
+    "fee": "Fee",
+    "diagnosis": "Diagnosis",
+    "submit": "Submit",
+    "success": "Order added successfully",
+    "failed": "Order addition failed"
+  },
+  "alert": {
+    "title": "Alert List",
+    "time": "Time",
+    "patient": "Patient",
+    "level": "Level",
+    "fee": "Fee",
+    "suggestion": "Suggestion",
+    "empty": "No alerts",
+    "markRead": "Mark as Read"
+  },
+  "api": {
+    "success": "Operation successful",
+    "failed": "Operation failed",
+    "notFound": "Resource not found",
+    "unauthorized": "Unauthorized",
+    "rateLimited": "Too many requests, please try again later",
+    "invalidInput": "Invalid input parameter",
+    "serverError": "Internal server error"
+  },
+  "settings": {
+    "title": "Alert Settings",
+    "thresholds": "Risk Threshold Configuration",
+    "safe": "Safe Threshold (%)",
+    "attention": "Attention Threshold (%)",
+    "warning": "Warning Threshold (%)",
+    "critical": "Critical Threshold (%)",
+    "save": "Save Settings",
+    "saved": "Settings saved",
+    "soundEnabled": "Enable sound alerts",
+    "refreshInterval": "Refresh Interval (seconds)"
+  },
+  "health": {
+    "status": "Service Status",
+    "uptime": "Uptime",
+    "memory": "Memory Usage",
+    "database": "Database Status",
+    "rulesLoaded": "Rules Loaded",
+    "healthy": "Healthy",
+    "unhealthy": "Unhealthy"
+  }
+}

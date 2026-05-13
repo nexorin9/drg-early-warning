@@ -1,0 +1,67 @@
+[
+  {
+    "id": "P001",
+    "name": "张三",
+    "gender": "男",
+    "age": 58,
+    "department": "心内科",
+    "admissionDate": "2026-05-01",
+    "drgCode": "DRG-001",
+    "drgName": "急性心肌梗死",
+    "attendingDoctor": "李明",
+    "idCard": "110101195801011234",
+    "insuranceType": "城镇职工基本医疗保险"
+  },
+  {
+    "id": "P002",
+    "name": "李四",
+    "gender": "女",
+    "age": 45,
+    "department": "神内科",
+    "admissionDate": "2026-05-02",
+    "drgCode": "DRG-002",
+    "drgName": "脑出血",
+    "attendingDoctor": "王芳",
+    "idCard": "110101198101012234",
+    "insuranceType": "城乡居民基本医疗保险"
+  },
+  {
+    "id": "P003",
+    "name": "王五",
+    "gender": "男",
+    "age": 67,
+    "department": "呼吸科",
+    "admissionDate": "2026-05-03",
+    "drgCode": "DRG-003",
+    "drgName": "肺炎",
+    "attendingDoctor": "赵红",
+    "idCard": "110101195901013234",
+    "insuranceType": "城镇职工基本医疗保险"
+  },
+  {
+    "id": "P004",
+    "name": "赵六",
+    "gender": "女",
+    "age": 72,
+    "department": "消化科",
+    "admissionDate": "2026-05-04",
+    "drgCode": "DRG-004",
+    "drgName": "胃溃疡",
+    "attendingDoctor": "孙伟",
+    "idCard": "110101195401014234",
+    "insuranceType": "城乡居民基本医疗保险"
+  },
+  {
+    "id": "P005",
+    "name": "钱七",
+    "gender": "男",
+    "age": 55,
+    "department": "心内科",
+    "admissionDate": "2026-05-05",
+    "drgCode": "DRG-001",
+    "drgName": "急性心肌梗死",
+    "attendingDoctor": "李明",
+    "idCard": "110101197101015234",
+    "insuranceType": "城镇职工基本医疗保险"
+  }
+]

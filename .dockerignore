@@ -1,0 +1,49 @@
+# Git
+.git
+.gitignore
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 环境文件
+.env
+.env.*
+!.env.example
+
+# 日志和数据
+logs/
+*.log
+data/*.log
+data/*.db
+data/*.json
+!data/sample-*.json
+
+# 测试和文档
+coverage/
+docs/
+*.md
+!README.md
+
+# 构建产物
+dist/
+build/
+.nyc_output/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+*.temp

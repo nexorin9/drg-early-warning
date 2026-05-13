@@ -1,0 +1,36 @@
+{
+  "name": "drg-early-warning",
+  "version": "1.0.0",
+  "description": "在医生开医嘱/护士执行时实时计算当前累计费用在 DRG/DIP 里的风险档位，当费用快超标时给出预警，而不是事后对账。",
+  "main": "index.js",
+  "bin": {
+    "drg-cli": "./src/cli/index.js"
+  },
+  "scripts": {
+    "start": "node src/server/app.js",
+    "dev": "node src/server/app.js",
+    "cli": "node src/cli/index.js",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "migrate": "node src/scripts/migrate.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "better-sqlite3": "^9.6.0",
+    "chalk": "^5.6.2",
+    "commander": "^11.1.0",
+    "compression": "^1.8.1",
+    "dotenv": "^16.6.1",
+    "ejs": "^3.1.10",
+    "express": "^4.22.1",
+    "express-rate-limit": "^7.5.1",
+    "ws": "^8.20.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>预警阈值配置 - 医保结算事前风险预警系统</title>
+
+  <!-- Semantic UI -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+  <!-- 自定义样式 -->
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body {
+      background: #f5f5f5;
+    }
+    .settings-container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .threshold-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .threshold-card h3 {
+      margin-top: 0;
+      color: #2185d0;
+    }
+    .threshold-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 12px;
+      border-radius: 6px;
+      background: #f9f9f9;
+    }
+    .threshold-label {
+      width: 100px;
+      font-weight: 600;
+    }
+    .threshold-label.safe { color: #28a745; }
+    .threshold-label.attention { color: #ffc107; }
+    .threshold-label.warning { color: #ff9800; }
+    .threshold-label.critical { color: #dc3545; }
+    .threshold-input {
+      flex: 1;
+      margin-right: 15px;
+    }
+    .threshold-input input {
+      width: 80px;
+      text-align: center;
+    }
+    .threshold-desc {
+      color: #666;
+      font-size: 0.85em;
+    }
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #f9f9f9;
+      border-radius: 6px;
+    }
+    .slider-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .slider-item label {
+      width: 120px;
+    }
+    .slider-item input[type="range"] {
+      flex: 1;
+      margin: 0 15px;
+    }
+    .slider-value {
+      width: 60px;
+      text-align: right;
+      font-weight: 600;
+    }
+    .test-result {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 6px;
+      display: none;
+    }
+    .test-result.show {
+      display: block;
+    }
+    .preview-bar {
+      height: 24px;
+      border-radius: 4px;
+      margin-top: 10px;
+      position: relative;
+      background: #e0e0e0;
+    }
+    .preview-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.3s, background 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <div class="ui visible fixed inverted menu">
+    <div class="header item">
+      <i class="shield alternate icon"></i> 医保结算事前风险预警系统
+    </div>
+    <div class="right menu">
+      <a class="item" href="/">
+        <i class="home icon"></i> 首页
+      </a>
+      <a class="item" href="/dashboard.html">
+        <i class="chart bar icon"></i> BI 大屏
+      </a>
+      <a class="item active" href="/settings.html">
+        <i class="settings icon"></i> 设置
+      </a>
+    </div>
+  </div>
+
+  <!-- 主内容 -->
+  <div class="settings-container">
+    <h2><i class="cog icon"></i> 预警阈值配置</h2>
+    <p class="subtitle">配置各风险档位的费用百分比阈值，系统将根据当前费用相对于标准费用的比例自动判定风险档位。</p>
+
+    <!-- 阈值配置 -->
+    <div class="threshold-card">
+      <h3><i class="sliders horizontal icon"></i> 风险档位阈值</h3>
+      <p class="threshold-desc">阈值表示当前费用占标准费用的百分比。例如：标准费用 6000 元，80% 阈值意味着费用超过 4800 元时触发该档位。</p>
+
+      <div class="threshold-item">
+        <div class="threshold-label safe">
+          <i class="circle icon" style="color: #28a745;"></i> 安全
+        </div>
+        <div class="threshold-input">
+          <div class="ui input">
+            <input type="number" id="threshold-safe" value="60" min="0" max="100" step="5">
+            <span class="ui label">% 以下</span>
+          </div>
+        </div>
+        <div class="threshold-desc">费用低于此比例时为安全状态</div>
+      </div>
+
+      <div class="threshold-item">
+        <div class="threshold-label attention">
+          <i class="circle icon" style="color: #ffc107;"></i> 关注
+        </div>
+        <div class="threshold-input">
+          <div class="ui input">
+            <input type="number" id="threshold-attention" value="80" min="0" max="100" step="5">
+            <span class="ui label">% 以下</span>
+          </div>
+        </div>
+        <div class="threshold-desc">费用在此比例区间时需要关注</div>
+      </div>
+
+      <div class="threshold-item">
+        <div class="threshold-label warning">
+          <i class="circle icon" style="color: #ff9800;"></i> 警告
+        </div>
+        <div class="threshold-input">
+          <div class="ui input">
+            <input type="number" id="threshold-warning" value="100" min="0" max="100" step="5">
+            <span class="ui label">% 以下</span>
+          </div>
+        </div>
+        <div class="threshold-desc">费用在此比例区间时触发警告</div>
+      </div>
+
+      <div class="threshold-item">
+        <div class="threshold-label critical">
+          <i class="circle icon" style="color: #dc3545;"></i> 危险
+        </div>
+        <div class="threshold-input">
+          <div class="ui label">100% 以上</div>
+        </div>
+        <div class="threshold-desc">费用超过标准费用时为危险状态</div>
+      </div>
+    </div>
+
+    <!-- 界面设置 -->
+    <div class="threshold-card">
+      <h3><i class="desktop icon"></i> 界面设置</h3>
+
+      <div class="toggle-item">
+        <div>
+          <strong>预警声音</strong>
+          <p class="threshold-desc">当患者风险达到危险级别时播放提示音</p>
+        </div>
+        <div class="ui toggle checkbox">
+          <input type="checkbox" id="sound-enabled" checked>
+          <label></label>
+        </div>
+      </div>
+
+      <div class="toggle-item">
+        <div>
+          <strong>自动刷新</strong>
+          <p class="threshold-desc">自动刷新页面数据（风险分布饼图、预警列表等）</p>
+        </div>
+        <div class="ui toggle checkbox">
+          <input type="checkbox" id="auto-refresh" checked>
+          <label></label>
+        </div>
+      </div>
+
+      <div class="slider-item">
+        <label>刷新频率</label>
+        <input type="range" id="refresh-interval" min="3" max="30" step="1" value="10">
+        <span class="slider-value"><span id="refresh-value">10</span> 秒</span>
+      </div>
+    </div>
+
+    <!-- 测试阈值 -->
+    <div class="threshold-card">
+      <h3><i class="bug icon"></i> 测试阈值</h3>
+      <p class="threshold-desc">输入模拟费用，点击测试查看各档位预警效果。</p>
+
+      <div class="ui form">
+        <div class="fields">
+          <div class="field">
+            <label>当前费用 (元)</label>
+            <input type="number" id="test-fee" placeholder="请输入费用" value="4500">
+          </div>
+          <div class="field">
+            <label>标准费用 (元)</label>
+            <input type="number" id="test-standard" placeholder="请输入标准费用" value="6000">
+          </div>
+          <div class="field" style="padding-top: 22px;">
+            <button class="ui primary button" onclick="testThreshold()">
+              <i class="play icon"></i> 测试
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 预览条 -->
+      <div style="margin-top: 20px;">
+        <div class="threshold-desc">费用预览：<span id="test-fee-display">4500</span> / <span id="test-standard-display">6000</span> = <span id="test-percent">75</span>%</div>
+        <div class="preview-bar">
+          <div class="preview-bar-fill" id="preview-fill" style="width: 75%; background: #ffc107;"></div>
+        </div>
+        <div style="margin-top: 8px; display: flex; justify-content: space-between; font-size: 0.8em; color: #888;">
+          <span>0%</span>
+          <span id="threshold-safe-preview">60%</span>
+          <span id="threshold-attention-preview">80%</span>
+          <span id="threshold-warning-preview">100%</span>
+          <span>150%+</span>
+        </div>
+      </div>
+
+      <!-- 测试结果 -->
+      <div class="test-result" id="test-result">
+        <div class="ui message" id="test-message">
+          <div class="header" id="test-level">关注</div>
+          <p id="test-advice">当前费用处于关注档位，建议持续监控费用变化。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 保存按钮 -->
+    <div class="button-group">
+      <button class="ui primary button" onclick="saveSettings()">
+        <i class="save icon"></i> 保存配置
+      </button>
+      <button class="ui button" onclick="resetSettings()">
+        <i class="undo icon"></i> 恢复默认
+      </button>
+    </div>
+
+    <div class="ui positive message" id="save-success" style="display: none; margin-top: 20px;">
+      <i class="check icon"></i> 配置已保存
+    </div>
+  </div>
+
+  <script>
+    // 默认配置
+    const DEFAULT_CONFIG = {
+      thresholds: {
+        safe: 60,
+        attention: 80,
+        warning: 100
+      },
+      soundEnabled: true,
+      autoRefresh: true,
+      refreshInterval: 10
+    };
+
+    // 当前配置
+    let currentConfig = {};
+
+    // 加载配置
+    function loadSettings() {
+      const saved = localStorage.getItem('drg-alert-config');
+      if (saved) {
+        try {
+          currentConfig = JSON.parse(saved);
+        } catch (e) {
+          currentConfig = { ...DEFAULT_CONFIG };
+        }
+      } else {
+        currentConfig = { ...DEFAULT_CONFIG };
+      }
+
+      // 应用到表单
+      document.getElementById('threshold-safe').value = currentConfig.thresholds.safe;
+      document.getElementById('threshold-attention').value = currentConfig.thresholds.attention;
+      document.getElementById('threshold-warning').value = currentConfig.thresholds.warning;
+
+      document.getElementById('sound-enabled').checked = currentConfig.soundEnabled;
+      document.getElementById('auto-refresh').checked = currentConfig.autoRefresh;
+      document.getElementById('refresh-interval').value = currentConfig.refreshInterval;
+      document.getElementById('refresh-value').textContent = currentConfig.refreshInterval;
+
+      updateThresholdPreview();
+    }
+
+    // 保存配置
+    function saveSettings() {
+      currentConfig = {
+        thresholds: {
+          safe: parseInt(document.getElementById('threshold-safe').value) || 60,
+          attention: parseInt(document.getElementById('threshold-attention').value) || 80,
+          warning: parseInt(document.getElementById('threshold-warning').value) || 100
+        },
+        soundEnabled: document.getElementById('sound-enabled').checked,
+        autoRefresh: document.getElementById('auto-refresh').checked,
+        refreshInterval: parseInt(document.getElementById('refresh-interval').value) || 10
+      };
+
+      localStorage.setItem('drg-alert-config', JSON.stringify(currentConfig));
+
+      // 显示保存成功消息
+      const successEl = document.getElementById('save-success');
+      successEl.style.display = 'block';
+      setTimeout(() => {
+        successEl.style.display = 'none';
+      }, 3000);
+
+      // 更新预览标注
+      updateThresholdPreview();
+
+      // 通知前端应用新配置
+      if (window.configObserver) {
+        window.configObserver.notify(currentConfig);
+      }
+    }
+
+    // 恢复默认
+    function resetSettings() {
+      document.getElementById('threshold-safe').value = DEFAULT_CONFIG.thresholds.safe;
+      document.getElementById('threshold-attention').value = DEFAULT_CONFIG.thresholds.attention;
+      document.getElementById('threshold-warning').value = DEFAULT_CONFIG.thresholds.warning;
+
+      document.getElementById('sound-enabled').checked = DEFAULT_CONFIG.soundEnabled;
+      document.getElementById('auto-refresh').checked = DEFAULT_CONFIG.autoRefresh;
+      document.getElementById('refresh-interval').value = DEFAULT_CONFIG.refreshInterval;
+      document.getElementById('refresh-value').textContent = DEFAULT_CONFIG.refreshInterval;
+
+      updateThresholdPreview();
+      saveSettings();
+    }
+
+    // 更新阈值预览标注
+    function updateThresholdPreview() {
+      const safe = parseInt(document.getElementById('threshold-safe').value) || 60;
+      const attention = parseInt(document.getElementById('threshold-attention').value) || 80;
+      const warning = parseInt(document.getElementById('threshold-warning').value) || 100;
+
+      document.getElementById('threshold-safe-preview').textContent = safe + '%';
+      document.getElementById('threshold-attention-preview').textContent = attention + '%';
+      document.getElementById('threshold-warning-preview').textContent = warning + '%';
+    }
+
+    // 获取风险级别
+    function getRiskLevel(fee, standardFee, thresholds) {
+      const percent = (fee / standardFee) * 100;
+
+      if (percent < thresholds.safe) {
+        return { level: 'safe', percent: percent, color: '#28a745', label: '安全', advice: '当前费用处于安全范围，无需特殊处理。' };
+      } else if (percent < thresholds.attention) {
+        return { level: 'attention', percent: percent, color: '#ffc107', label: '关注', advice: '当前费用处于关注档位，建议持续监控费用变化。' };
+      } else if (percent < thresholds.warning) {
+        return { level: 'warning', percent: percent, color: '#ff9800', label: '警告', advice: '费用接近标准上限，建议检查医嘱必要性，考虑控费措施。' };
+      } else {
+        return { level: 'critical', percent: percent, color: '#dc3545', label: '危险', advice: '费用已超过标准费用上限，建议立即审视医嘱，必要时与患者沟通。' };
+      }
+    }
+
+    // 测试阈值
+    function testThreshold() {
+      const fee = parseFloat(document.getElementById('test-fee').value) || 0;
+      const standard = parseFloat(document.getElementById('test-standard').value) || 1;
+
+      const thresholds = {
+        safe: parseInt(document.getElementById('threshold-safe').value) || 60,
+        attention: parseInt(document.getElementById('threshold-attention').value) || 80,
+        warning: parseInt(document.getElementById('threshold-warning').value) || 100
+      };
+
+      const result = getRiskLevel(fee, standard, thresholds);
+
+      // 更新显示
+      document.getElementById('test-fee-display').textContent = fee.toLocaleString();
+      document.getElementById('test-standard-display').textContent = standard.toLocaleString();
+      document.getElementById('test-percent').textContent = Math.round(result.percent);
+
+      // 更新预览条
+      const previewFill = document.getElementById('preview-fill');
+      const displayPercent = Math.min(result.percent, 150);
+      previewFill.style.width = displayPercent + '%';
+      previewFill.style.background = result.color;
+
+      // 显示测试结果
+      const testResult = document.getElementById('test-result');
+      const testMessage = document.getElementById('test-message');
+      testMessage.className = 'ui message';
+      if (result.level === 'safe') testMessage.classList.add('green');
+      else if (result.level === 'attention') testMessage.classList.add('yellow');
+      else if (result.level === 'warning') testMessage.classList.add('orange');
+      else testMessage.classList.add('red');
+
+      document.getElementById('test-level').textContent = result.label + ' (' + Math.round(result.percent) + '%)';
+      document.getElementById('test-level').style.color = result.color;
+      document.getElementById('test-advice').textContent = result.advice;
+
+      testResult.classList.add('show');
+    }
+
+    // 刷新频率滑块
+    document.addEventListener('DOMContentLoaded', function() {
+      loadSettings();
+
+      const refreshSlider = document.getElementById('refresh-interval');
+      const refreshValue = document.getElementById('refresh-value');
+      if (refreshSlider && refreshValue) {
+        refreshSlider.addEventListener('input', function() {
+          refreshValue.textContent = this.value;
+        });
+      }
+
+      // 阈值变化时更新预览
+      ['threshold-safe', 'threshold-attention', 'threshold-warning'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('change', updateThresholdPreview);
+        }
+      });
+
+      // 模拟费用输入时更新预览
+      ['test-fee', 'test-standard'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', function() {
+            const fee = parseFloat(document.getElementById('test-fee').value) || 0;
+            const standard = parseFloat(document.getElementById('test-standard').value) || 1;
+            const percent = standard > 0 ? Math.round((fee / standard) * 100) : 0;
+            document.getElementById('test-fee-display').textContent = fee.toLocaleString();
+            document.getElementById('test-standard-display').textContent = standard.toLocaleString();
+            document.getElementById('test-percent').textContent = percent;
+
+            const previewFill = document.getElementById('preview-fill');
+            const displayPercent = Math.min(percent, 150);
+            previewFill.style.width = displayPercent + '%';
+          });
+        }
+      });
+
+      // 复选框样式初始化
+      $('.ui.checkbox').checkbox();
+    });
+
+    // 配置观察者（供其他模块使用）
+    window.configObserver = {
+      listeners: [],
+      notify: function(config) {
+        this.listeners.forEach(function(cb) { cb(config); });
+      },
+      subscribe: function(callback) {
+        this.listeners.push(callback);
+      }
+    };
+
+    // 获取当前配置
+    window.getAlertConfig = function() {
+      return currentConfig;
+    };
+  </script>
+</body>
+</html>
